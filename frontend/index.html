@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">💰 Expense Tracker</div>
+        <div class="nav-links">
+            <a href="index.html" class="active">Dashboard</a>
+            <a href="about.html">About</a>
+        </div>
+        <div class="nav-auth">
+            <span id="userName" class="nav-user hidden"></span>
+            <button id="loginBtn" class="nav-btn nav-btn-ghost" type="button">Log In</button>
+            <button id="signupBtn" class="nav-btn nav-btn-solid" type="button">Create Account</button>
+            <button id="logoutBtn" class="nav-btn nav-btn-ghost hidden" type="button">Log Out</button>
+        </div>
+    </nav>
+
+    <div id="toast" class="toast"></div>
+
+    <div class="container">
+        <div class="dashboard">
+
+            <div class="left-panel">
+                <h2 id="formTitle">Add Expense</h2>
+
+                <input type="text" id="title" placeholder="Expense title (e.g. Groceries)">
+                <input type="number" id="amount" placeholder="Amount" min="0" step="0.01">
+                <input type="date" id="date">
+
+                <select id="Category">
+                    <option value="Food">🍔 Food</option>
+                    <option value="Travel">✈️ Travel</option>
+                    <option value="Cinema">🎬 Cinema</option>
+                    <option value="Study">📚 Study</option>
+                    <option value="Bills">🧾 Bills</option>
+                    <option value="Shopping">🛍️ Shopping</option>
+                    <option value="Other">📦 Other</option>
+                </select>
+
+                <input type="text" id="notes" placeholder="Notes (optional)">
+
+                <div class="button-container">
+                    <button id="addBtn">Add Expense</button>
+                    <button id="cancelEditBtn" class="cancel-btn hidden">Cancel</button>
+                </div>
+
+                <hr class="divider">
+
+                <div class="section-heading-row"><h2>Monthly Budget</h2><input type="month" id="monthSelector" aria-label="Select month"></div>
+                <input type="number" id="budget" placeholder="Enter budget amount" min="0">
+                <button id="addBtn1">Save Budget</button>
+
+                <div class="budget-summary">
+                    <div>
+                        <span class="budget-label">Budget</span>
+                        <span id="budgetAmount">₹0</span>
+                    </div>
+                    <div>
+                        <span class="budget-label">Remaining</span>
+                        <span id="remainingBudget">₹0</span>
+                    </div>
+                </div>
+
+                <div class="progress-container">
+                    <div id="progress-bar"></div>
+                </div>
+                <p id="progress-text">0%</p>
+
+                <p id="message"></p>
+            </div>
+
+            <div class="right-panel">
+
+                <h1>My Expenses</h1>
+
+                <div class="stats">
+                    <div class="card">
+                        <h4>Total Expenses</h4>
+                        <h2 id="totalExpense">₹0</h2>
+                    </div>
+                    <div class="card">
+                        <h4>Transactions</h4>
+                        <h2 id="transactionCount">0</h2>
+                    </div>
+                    <div class="card">
+                        <h4>Top Category</h4>
+                        <h2 id="topCategory">None</h2>
+                    </div>
+                </div>
+
+                <div class="chart-card">
+                    <h4>Spending by Category</h4>
+                    <div class="chart-wrap">
+                        <canvas id="categoryChart"></canvas>
+                        <p id="chartEmpty" class="chart-empty hidden">No data to chart yet</p>
+                    </div>
+                </div>
+
+                <div class="filters-row">
+                    <input type="text" id="search" placeholder="🔍 Search expenses">
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Food">Food</option>
+                        <option value="Travel">Travel</option>
+                        <option value="Cinema">Cinema</option>
+                        <option value="Study">Study</option>
+                        <option value="Bills">Bills</option>
+                        <option value="Shopping">Shopping</option>
+                        <option value="Other">Other</option>
+                    </select>
+                </div>
+
+                <div class="sort-container">
+                    <button id="sortLowHigh" class="sort-btn">Amount ↑</button>
+                    <button id="sortHighLow" class="sort-btn">Amount ↓</button>
+                    <button id="sortDateNew" class="sort-btn">Newest</button>
+                    <button id="exportBtn" class="sort-btn export-btn">⬇ Export CSV</button>
+                </div>
+
+                <h2>Your Expenses</h2>
+
+                <ul id="expenseList"></ul>
+
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Auth modal -->
+    <div id="authOverlay" class="auth-overlay hidden">
+        <div class="auth-modal">
+            <button id="authCloseBtn" class="auth-close" type="button" aria-label="Close">✕</button>
+
+            <div class="auth-tabs">
+                <button id="tabLogin" class="auth-tab active" type="button">Log In</button>
+                <button id="tabSignup" class="auth-tab" type="button">Create Account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" autocomplete="email" required>
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" autocomplete="current-password" required>
+                <button type="submit" class="auth-submit">Log In</button>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <label for="signupName">Full name</label>
+                <input type="text" id="signupName" placeholder="Jane Doe" autocomplete="name" maxlength="80" required>
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com" autocomplete="email" required>
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="At least 8 characters" minlength="8" maxlength="128" autocomplete="new-password" required>
+                <input type="password" id="signupPasswordConfirm" placeholder="Confirm password" minlength="8" maxlength="128" autocomplete="new-password" required>
+                <button type="submit" class="auth-submit">Create Account</button>
+            </form>
+
+            <p class="auth-note">Create an account to keep your expenses and budget private to your account.</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>

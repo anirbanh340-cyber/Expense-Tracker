@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About — Expense Tracker</title>
+    <link rel="stylesheet" href="index.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <nav class="navbar">
+        <div class="logo">💰 Expense Tracker</div>
+        <div class="nav-links">
+            <a href="index.html">Dashboard</a>
+            <a href="about.html" class="active">About</a>
+        </div>
+        <div class="nav-auth">
+            <span id="userName" class="nav-user hidden"></span>
+            <button id="loginBtn" class="nav-btn nav-btn-ghost" type="button">Log In</button>
+            <button id="signupBtn" class="nav-btn nav-btn-solid" type="button">Create Account</button>
+            <button id="logoutBtn" class="nav-btn nav-btn-ghost hidden" type="button">Log Out</button>
+        </div>
+    </nav>
+
+    <main class="blog-page">
+        <header class="blog-hero">
+            <span class="blog-kicker">THE STORY BEHIND THE PROJECT</span>
+            <h1>Building an expense tracker that actually feels useful.</h1>
+            <p class="blog-lead">
+                A look at the problem, the architecture, and the decisions behind turning a simple
+                expense form into a full-stack application.
+            </p>
+            <div class="blog-meta">
+                <span>By Anirban Haldar</span>
+                <span>•</span>
+                <span>Full-stack project</span>
+            </div>
+        </header>
+
+        <div class="blog-layout">
+            <article class="blog-article">
+                <section class="blog-section">
+                    <p class="blog-dropcap">M</p>
+                    <p>Money management sounds simple until you actually have to keep track of dozens of small decisions every month. A coffee here, a movie there, a trip across town — individual purchases rarely feel important, but together they tell a very different story.</p>
+                    <p>That is where this project started: not as a collection of complicated features, but as a small tool for answering one question quickly — <strong>where is my money going?</strong></p>
+                </section>
+
+                <section class="blog-section">
+                    <h2>From a form to a real application</h2>
+                    <p>The first version was intentionally simple. It could take an expense title, amount, date and category, then display the result on the page. That was enough to understand the basic frontend flow.</p>
+                    <p>The project became more interesting when persistence entered the picture. Instead of keeping everything inside the browser, the application now sends requests to an Express API and stores expenses in MongoDB. The browser handles the interface while the server handles the data.</p>
+                </section>
+
+                <blockquote>
+                    <p>Good software is not about adding everything you can. It is about making every feature earn its place.</p>
+                </blockquote>
+
+                <section class="blog-section">
+                    <h2>Why the backend matters</h2>
+                    <p>The backend gives the application a proper separation of responsibilities. Express exposes REST endpoints for expenses, budgets and authentication, while Mongoose provides the data model used to communicate with MongoDB.</p>
+                    <p>With accounts added, expenses and budgets are tied to the logged-in user. That means two users can use the same application without seeing each other's financial data.</p>
+                </section>
+
+                <section class="blog-section">
+                    <h2>The small details that make it useful</h2>
+                    <p>A useful tracker needs more than CRUD operations. Search makes old transactions easy to find. Category filters make spending patterns visible. Sorting helps answer questions such as which purchase cost the most. The dashboard summarizes the data instead of forcing the user to calculate everything manually.</p>
+                    <p>The monthly budget adds another layer: it turns the application from a passive record of spending into something that can help with a decision.</p>
+                </section>
+
+                <section class="blog-section">
+                    <h2>What I learned building it</h2>
+                    <p>This project brought several pieces of web development together: asynchronous JavaScript, REST APIs, MongoDB, authentication, server-side validation, DOM manipulation and responsive UI design.</p>
+                    <p>More importantly, it showed how features connect. Authentication is not just a login screen — it changes how the database is structured, how API requests are authorized, and how the frontend manages state.</p>
+                </section>
+
+                <section class="blog-section final-section">
+                    <h2>Where it can go next</h2>
+                    <p>There is still room to improve the application: password recovery, multiple budgets, recurring expenses, better analytics, pagination and eventually deployment with a production database.</p>
+                    <p>For now, the goal is simple: keep the interface clean, keep the architecture understandable, and keep building features that solve actual problems.</p>
+                </section>
+            </article>
+
+            <aside class="blog-sidebar">
+                <div class="blog-card">
+                    <span class="blog-card-label">PROJECT STACK</span>
+                    <div class="about-stack">
+                        <span class="stack-tag">HTML</span>
+                        <span class="stack-tag">CSS</span>
+                        <span class="stack-tag">JavaScript</span>
+                        <span class="stack-tag">Node.js</span>
+                        <span class="stack-tag">Express</span>
+                        <span class="stack-tag">MongoDB</span>
+                        <span class="stack-tag">Chart.js</span>
+                    </div>
+                </div>
+
+                <div class="blog-card">
+                    <span class="blog-card-label">WHAT'S INSIDE</span>
+                    <ul class="blog-list">
+                        <li>Account authentication</li>
+                        <li>User-specific expenses</li>
+                        <li>Monthly budgeting</li>
+                        <li>Search, filtering & sorting</li>
+                        <li>Spending analytics</li>
+                        <li>CSV export</li>
+                    </ul>
+                </div>
+
+                <a href="index.html" class="blog-read-dashboard">Open the dashboard →</a>
+            </aside>
+        </div>
+    </main>
+
+    <div id="authOverlay" class="auth-overlay hidden">
+        <div class="auth-modal">
+            <button id="authCloseBtn" class="auth-close" type="button" aria-label="Close">✕</button>
+
+            <div class="auth-tabs">
+                <button id="tabLogin" class="auth-tab active" type="button">Log In</button>
+                <button id="tabSignup" class="auth-tab" type="button">Create Account</button>
+            </div>
+
+            <form id="loginForm" class="auth-form">
+                <label for="loginEmail">Email</label>
+                <input type="email" id="loginEmail" placeholder="you@example.com" required>
+                <label for="loginPassword">Password</label>
+                <input type="password" id="loginPassword" placeholder="••••••••" required>
+                <button type="submit" class="auth-submit">Log In</button>
+            </form>
+
+            <form id="signupForm" class="auth-form hidden">
+                <label for="signupName">Full name</label>
+                <input type="text" id="signupName" placeholder="Jane Doe" required>
+                <label for="signupEmail">Email</label>
+                <input type="email" id="signupEmail" placeholder="you@example.com" required>
+                <label for="signupPassword">Password</label>
+                <input type="password" id="signupPassword" placeholder="At least 8 characters" minlength="8" required>
+                <button type="submit" class="auth-submit">Create Account</button>
+            </form>
+
+            <p class="auth-note">Create an account to keep your expenses and budget private to your account.</p>
+        </div>
+    </div>
+
+    <script src="auth.js"></script>
+</body>
+
+</html>
